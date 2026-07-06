@@ -1,0 +1,32 @@
+openapi: 3.1.0
+info:
+  title: Billing Platform API
+  version: 2026.06
+servers:
+  - url: https://api.example.test
+paths:
+  /customers:
+    get:
+      summary: List customers
+      responses:
+        "200":
+          description: Customer collection
+    post:
+      summary: Create customer
+      responses:
+        "201":
+          description: Customer created
+  /invoices/{invoiceId}:
+    get:
+      summary: Fetch invoice detail
+      responses:
+        "200":
+          description: Invoice detail
+        "404":
+          description: Invoice not found
+  /webhooks/stripe:
+    post:
+      summary: Receive Stripe webhook
+      responses:
+        "202":
+          description: Event accepted
